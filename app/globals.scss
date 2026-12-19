@@ -1,0 +1,72 @@
+$dark-background: #191a17;
+$dark-surface: #252620;
+$dark-text: #f2efe6;
+$dark-primary: #c4f000;
+$dark-secondary: #c5a3ba;
+$dark-border: #414238;
+
+@mixin dark-colors {
+    --color-background: #{$dark-background};
+    --color-surface: #{$dark-surface};
+    --color-text: #{$dark-text};
+    --color-primary: #{$dark-primary};
+    --color-secondary: #{$dark-secondary};
+    --color-border: #{$dark-border};
+    color-scheme: dark;
+}
+
+:root {
+    --color-background: #f2efe6;
+    --color-surface: #fffcf3;
+    --color-text: #22231f;
+    --color-primary: #c4f000;
+    --color-secondary: #79586f;
+    --color-border: #d2cfc4;
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    @include dark-colors;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        @include dark-colors;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    color: var(--color-text);
+    background: var(--color-background);
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+.home {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 2rem 1.5rem 7rem;
+    text-align: center;
+
+    h1 {
+        margin: 0;
+        font-size: clamp(2.5rem, 7vw, 5rem);
+    }
+
+    p {
+        margin: 0;
+        color: var(--color-secondary);
+    }
+}

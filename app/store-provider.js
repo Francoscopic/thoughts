@@ -1,0 +1,11 @@
+"use client";
+
+import { Provider } from "react-redux";
+import { useRef } from "react";
+import { makeStore } from "../lib/store";
+
+export default function StoreProvider({ children }) {
+    const storeRef = useRef(null);
+    if (storeRef.current === null) storeRef.current = makeStore();
+    return <Provider store={storeRef.current}>{children}</Provider>;
+}
