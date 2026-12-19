@@ -1,0 +1,37 @@
+.filters {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding: 0.25rem 0 0.75rem;
+    margin-bottom: 1.5rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+
+    button {
+        flex: 0 0 auto;
+        padding: 0.6rem 1rem;
+        border: 1px solid var(--color-border);
+        border-radius: 999px;
+        background: var(--color-surface);
+        color: var(--color-text);
+        white-space: nowrap;
+        cursor: pointer;
+
+        &[aria-pressed="true"] {
+            border-color: var(--color-primary);
+            background: var(--color-primary);
+            color: #22231f;
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--color-secondary);
+            outline-offset: 2px;
+        }
+    }
+}
+
+.cards {
+    display: grid;
+    gap: 1rem;
+}
